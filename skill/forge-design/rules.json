@@ -1,0 +1,1062 @@
+{
+  "schemaVersion": 1,
+  "subpathOnlyComponents": [
+    "forge-app-launcher",
+    "forge-app-layout",
+    "forge-busy-indicator",
+    "forge-confirmation-dialog",
+    "forge-content-scaffold",
+    "forge-count-card",
+    "forge-footer",
+    "forge-multi-select-header",
+    "forge-quantity-field",
+    "forge-responsive-toolbar",
+    "forge-structured-card",
+    "forge-theme-toggle",
+    "forge-user-profile"
+  ],
+  "componentRules": {
+    "forge-accordion": {
+      "do": [
+        "Use clear, descriptive headers that indicate what content will be revealed.",
+        "Consider default expanded state for the most important or commonly accessed section.",
+        "Reserve an accordion for panels that represent mutually exclusive views of related information.",
+        "Pair panels in an accordion with a divider between them, since the component adds no visual separation of its own.",
+        "Set panelSelector when the panels it manages aren't its direct children."
+      ],
+      "dont": [
+        "Don't wrap panels in an accordion if a design calls for more than one open at a time — use plain expansion panels instead.",
+        "Don't nest an accordion group inside another accordion group's panel.",
+        "Don't rely on the accordion for visual styling — it only manages which panel is open.",
+        "Don’t use accordions for critical information that users must see immediately.",
+        "Don’t make headers too long — keep them scannable and concise.",
+        "Don’t hide essential navigation or primary actions within collapsed panels."
+      ]
+    },
+    "forge-app-bar": {
+      "do": [
+        "Maintain consistent app bar presence across all application screens.",
+        "Keep the menu button visible at every screen size for apps with a dismissible navigation drawer.",
+        "Reserve center-slot search for apps that are primarily search-driven; place search near the component it searches otherwise.",
+        "Order end-slot actions consistently: help, notifications, app launcher, then profile."
+      ],
+      "dont": [
+        "Don't crowd the end slot with more actions than help, notifications, an app launcher, and profile.",
+        "Don't duplicate primary navigation in both the app bar and a drawer — pick one place for it.",
+        "Don't use app bar search for a filter that's local to a single component on the page.",
+        "Don’t place links in the app bar — use appropriate navigation patterns instead.",
+        "Don’t place item-specific actions in the app bar — keep them contextual to affected content.",
+        "Don't put page-specific actions like Save, Edit, Delete, or Submit in the app bar — they go in the page's body header toolbar."
+      ]
+    },
+    "forge-app-launcher": {
+      "do": [
+        "Populate relatedApps with only the handful of apps most relevant to the user's current context.",
+        "Reserve allApps for the complete catalog, surfaced through the launcher's own search and \"view all\" flow.",
+        "Give every app option a real iconName so entries are easy to scan visually.",
+        "Use app-launcher-link entries for a small number of fixed resources, like documentation or support — not for switching between apps.",
+        "Set loaded once your app request finishes, so a user with no other apps sees the empty state instead of a loading skeleton."
+      ],
+      "dont": [
+        "Don't use the app launcher for primary in-app navigation — use a drawer or menu instead.",
+        "Don't populate relatedApps with more than a handful of apps — that defeats its purpose as a shortlist.",
+        "Don't leave the header and section titles at generic defaults if your ecosystem has its own established terminology for them.",
+        "Don't remove the launcher when a user has no other apps — set loaded so it shows the empty state."
+      ]
+    },
+    "forge-app-layout": {
+      "do": [
+        "Use the app layout as the outermost structure for a full application page.",
+        "Put navigation in the `navigation` slot so it adapts to screen size.",
+        "Use a `forge-list` with the `navlist` attribute in the `navigation` slot.",
+        "Put page content in a `<main slot=\"body\">` element.",
+        "Treat the app title as the page's h1 and start content headings at h2."
+      ],
+      "dont": [
+        "Don't nest an app layout inside another app layout or a scaffold.",
+        "Don't build a separate app bar and drawer by hand when the layout already provides them.",
+        "Don't place primary page content in the side slots — those are for supplementary panels."
+      ]
+    },
+    "forge-autocomplete": {
+      "do": [
+        "Use autocomplete when a dropdown has more options than a user can scan at a glance.",
+        "Use when users might not know exact option names and need suggestions to guide their selection.",
+        "Debounce keystrokes so filtering doesn't run on every character against a large data set.",
+        "Set a clear empty-message so a no-results state doesn't look broken.",
+        "Give the field a visible label, and use helper text to describe what it searches."
+      ],
+      "dont": [
+        "Don't use autocomplete for a short, finite list of options — use a select instead.",
+        "Don’t use lengthy or unclear hint text that doesn't set proper expectations.",
+        "Don't leave the field without hint text; a blank autocomplete is ambiguous.",
+        "Don't overload the suggestion list with extra information — keep each option lightweight."
+      ]
+    },
+    "forge-avatar": {
+      "do": [
+        "Maintain consistent sizing within the same interface area.",
+        "Use avatars for entities where visual identification adds value.",
+        "Use a real photo when one is likely to be available and the person is likely to be recognizable.",
+        "Fall back to initials when no image is available, rather than leaving the avatar empty.",
+        "Use a larger avatar in a card or profile header, and a smaller one in a list or table row."
+      ],
+      "dont": [
+        "Don't use an avatar when the image or initials don't add information — an icon or plain text may fit better.",
+        "Don't rely on an avatar's initials alone to distinguish records with the same first letter — pair it with a visible name.",
+        "Don't imply interactivity — avatars have no hover or focus state of their own."
+      ]
+    },
+    "forge-badge": {
+      "do": [
+        "Use consistent color meanings across your application so users can learn and recognize status patterns.",
+        "Position badges consistently in relation to their associated content.",
+        "Keep badge content to a word, short label, or number.",
+        "Use the default, muted theme when many badges appear on screen, such as in a long table.",
+        "Reserve strong for views where only a few badges need extra emphasis.",
+        "Limit to one badge per record."
+      ],
+      "dont": [
+        "Don’t mix color meanings.",
+        "Don't use a badge for a long phrase or sentence.",
+        "Don't stack more than one badge on a single record.",
+        "Don't use a badge for interactive selection or filtering — use a chip instead.",
+        "Don’t override established color conventions without good reason."
+      ]
+    },
+    "forge-banner": {
+      "do": [
+        "Use a banner for a page-level announcement the user only needs to see once, like a new feature or maintenance notice.",
+        "Pair the message with a \"Learn more\" action when there's more detail to show, typically opening a dialog.",
+        "Keep banner text succinct — a sentence or two, not a paragraph.",
+        "Place a banner at the top of the page, below the app bar."
+      ],
+      "dont": [
+        "Don't use a banner for information scoped to a single field or component — use an inline message instead.",
+        "Don't use a banner for a reactive confirmation of an action, like a save or delete — use a toast instead.",
+        "Don't use a banner for a high-priority alert that requires a decision — use a dialog instead."
+      ]
+    },
+    "forge-breadcrumb": {
+      "do": [
+        "Order items from the top of the hierarchy to the current page, with the current page last.",
+        "Use short labels that match the titles of the pages they link to.",
+        "Collapse middle items into an overflow menu when there are more than five items or too many for one line.",
+        "Place the overflow menu after the first item and keep one or two items after it.",
+        "Give the breadcrumb an accessible name with aria-label."
+      ],
+      "dont": [
+        "Don't use breadcrumbs as the only navigation in an app.",
+        "Don't include the current page unless the page has no visible title or its title is unclear.",
+        "Don't use breadcrumbs to show steps in a process — use a stepper instead.",
+        "Don't nest child items more than one level deep."
+      ]
+    },
+    "forge-busy-indicator": {
+      "do": [
+        "Use a busy indicator only for an operation expected to take more than a second.",
+        "Word the message as \"[Object] is being [operation]\" so the user knows exactly what's happening.",
+        "Set cancelable when the operation can genuinely be interrupted, and leave it off otherwise."
+      ],
+      "dont": [
+        "Don't use a busy indicator for a near-instant operation — a linear or circular progress indicator alone is enough.",
+        "Don't block the whole page with mode=\"fullscreen\" for a change scoped to a single component — use mode=\"inline\" instead.",
+        "Don't leave a busy indicator on screen with no message when the wait might run long."
+      ]
+    },
+    "forge-button": {
+      "do": [
+        "Use sentence case (\"Start new\").",
+        "Use short, actionable verbs (\"Submit\", \"Save\", \"Delete\").",
+        "Use the primary theme color.",
+        "One filled button per group, placed at the end (right).",
+        "Space adjacent buttons with --forge-spacing-medium (--forge-spacing-xsmall in dense layouts)."
+      ],
+      "dont": [
+        "Don't use more than one filled button per page or dialog.",
+        "Don't put two filled buttons next to each other.",
+        "Don't use success or warning colors — use primary.",
+        "Don't pair overlapping actions (\"Start over\" + \"Cancel\")."
+      ]
+    },
+    "forge-button-area": {
+      "do": [
+        "Always include a slotted button/anchor, or connect an existing one with target or targetElement.",
+        "Give the connected button or link a description of the area's action as its text content.",
+        "Keep other interactive elements inside the area reachable and independently operable."
+      ],
+      "dont": [
+        "Don't disable a button area that's connected to an anchor element — disabled has no effect on anchors.",
+        "Don't use a button area for a region that's already a single, obvious control — a plain button is simpler."
+      ]
+    },
+    "forge-button-toggle": {
+      "do": [
+        "Limit a button toggle group to a small, glanceable set of options.",
+        "Pair every icon-only button toggle with an aria-label.",
+        "Use multiple only when more than one option can be true at once, like text formatting."
+      ],
+      "dont": [
+        "Don't use a button toggle group for more than a handful of options — use a select instead.",
+        "Don't rely on icons alone without an accessible label on each button toggle.",
+        "Don't mix single- and multi-select semantics within the same group."
+      ]
+    },
+    "forge-calendar": {
+      "do": [
+        "Use a calendar when the task is primarily calendar-driven, like a time-off request.",
+        "Use a calendar when a user needs to select multiple dates that aren't necessarily chronological.",
+        "Show events or disabled dates directly on the grid so context is visible while choosing."
+      ],
+      "dont": [
+        "Don't use a calendar for familiar dates like birthdays or card expirations — use a date picker instead.",
+        "Don't use a calendar when the date isn't central to the task at hand — use a date picker instead.",
+        "Don't use a calendar where screen space is limited — use a date picker instead."
+      ]
+    },
+    "forge-card": {
+      "do": [
+        "Keep everything inside a card related to a single topic or record.",
+        "Build a card's header and footer from a `forge-scaffold` with a `forge-toolbar` in each slot, and set `no-padding` on the card so the toolbars reach its edges.",
+        "Use `inverted` on the footer toolbar so its divider sits above the actions.",
+        "Apply consistent padding and spacing throughout card content.",
+        "Group related information logically within card boundaries.",
+        "Align content inside a card consistently — centered or left-aligned, not mixed.",
+        "Show a hover or focus state on a card that's clickable or draggable, so its interactivity is obvious."
+      ],
+      "dont": [
+        "Don't group unrelated content into the same card.",
+        "Don't use a card when scanning and comparing homogeneous data matters more than grouping — a table or list fits better.",
+        "Don't mix alignment styles for content within the same card.",
+        "Don't hand-build a card header or footer from flex `div`s — use a scaffold and toolbars."
+      ]
+    },
+    "forge-checkbox": {
+      "do": [
+        "Use checkboxes when a user can select zero, one, or many options from a list.",
+        "Pair every checkbox with a clear, clickable label — don't rely on the box alone.",
+        "Use the indeterminate state to reflect a parent checkbox whose children are partially selected."
+      ],
+      "dont": [
+        "Don't use a checkbox for a single on/off setting — use a switch instead.",
+        "Don't use a checkbox when only one option in a set can be selected — use a radio button instead.",
+        "Don't treat indeterminate as user-settable — it's a display-only state the app computes from the children's selection."
+      ]
+    },
+    "forge-chip": {
+      "do": [
+        "Group related chips inside a single forge-chip-set.",
+        "Offer at least two options in a choice or filter chip set.",
+        "Pair a leading icon or avatar in the start slot to help users scan a set.",
+        "Use chips for choices, filters, or actions that appear dynamically and contextually."
+      ],
+      "dont": [
+        "Don't use a chip for static, non-interactive information — use a badge instead.",
+        "Don't use a chip as a substitute for a persistent primary action — use a button instead.",
+        "Don't render a single, isolated choice or filter chip."
+      ]
+    },
+    "forge-chip-field": {
+      "do": [
+        "Confirm each entered value with a clear affordance, like pressing Enter or blurring the field.",
+        "Give every chip its own remove control so values can be deleted individually.",
+        "Pair with autocomplete when users are choosing from a known set of values, so they aren't typing free text blind."
+      ],
+      "dont": [
+        "Don't use a chip field for a single, non-repeating value — use a text field instead.",
+        "Don't use a chip field to enter a long phrase or sentence — use a text field or textarea instead.",
+        "Don't display static, non-interactive values as chips — use badges instead."
+      ]
+    },
+    "forge-circular-progress": {
+      "do": [
+        "Only show a progress indicator when the expected wait is more than a second.",
+        "Place the indicator inside or directly beside the specific content that's loading or changing.",
+        "Pick one indicator style — linear or circular — for a given action, and use it consistently everywhere that action appears.",
+        "Use smooth animations to soften transitions between loading and loaded states."
+      ],
+      "dont": [
+        "Don't show more than one spinner on a single page at once — use a busy indicator or a parent-level indicator instead.",
+        "Don't mix linear and circular indicators for the same kind of activity in different parts of the app.",
+        "Don't use a circular progress indicator for a full-page load — use a busy indicator instead."
+      ]
+    },
+    "forge-color-picker": {
+      "do": [
+        "Make color selection a visual task — lead with the picker, not a raw text input.",
+        "Offer a value format (hex, RGBA, or HSVA) that matches where the color is headed, such as RGBA when a user is copying a value from another product.",
+        "Set allowOpacity only when transparency is a meaningful option for the value being set."
+      ],
+      "dont": [
+        "Don't expose every color format at once — pick the one your data actually needs.",
+        "Don't let arbitrary color selection bypass an existing brand or theme palette when one exists.",
+        "Don't debounce the change event for a color that drives a live, on-screen preview — the delay reads as lag."
+      ]
+    },
+    "forge-confirmation-dialog": {
+      "do": [
+        "Phrase the message as a clear question or statement of the consequence.",
+        "Label the primary action with the specific verb, like Delete or Discard, rather than Yes or OK.",
+        "Offer a secondary action that lets the user cancel without proceeding.",
+        "Set isBusy and call preventDefault() on the action event while an async action finishes.",
+        "Return focus to a logical element on the page after the dialog closes."
+      ],
+      "dont": [
+        "Don't use a confirmation dialog for routine actions that are easy to undo.",
+        "Don't use one to show information the user doesn't need to act on.",
+        "Don't put forms or long content in it — use a dialog instead.",
+        "Don't expect a backdrop click to dismiss it; the backdrop is ignored."
+      ]
+    },
+    "forge-count-card": {
+      "do": [
+        "Use the same slots across all count cards on a page, and always include an icon and a count.",
+        "Keep labels short so they fit on one line.",
+        "Put icon buttons in the action slot, not header-end.",
+        "Use theme to convey meaning, like success or error, and pair color with text or an icon.",
+        "Arrange several count cards in a responsive grid."
+      ],
+      "dont": [
+        "Don't use a count card for content that isn't a single metric.",
+        "Don't put long text or complex layouts in the count slot.",
+        "Don't rely on theme color alone to communicate status.",
+        "Don't mix cards with different structures in the same row."
+      ]
+    },
+    "forge-date-picker": {
+      "do": [
+        "Apply an input mask so typed dates are corrected to a consistent format as the user types.",
+        "Match the field's width to its expected input, not the full width of the form.",
+        "Let users type a date directly instead of requiring the calendar dropdown."
+      ],
+      "dont": [
+        "Don't stretch a date picker to the full width of a form — size it to the expected input.",
+        "Don't split day, month, and year into separate fields — use one date picker field instead.",
+        "Don't restrict entry to the calendar dropdown alone when typed input is reliable for your data."
+      ]
+    },
+    "forge-date-range-picker": {
+      "do": [
+        "Let a user type both dates directly as well as pick them from the calendar.",
+        "Show which end of the range — from or to — a given input represents.",
+        "Constrain the range with min and max when dates outside it are genuinely invalid, not just unlikely.",
+        "Validate that the from date doesn't fall after the to date, and surface a clear, actionable error if it does."
+      ],
+      "dont": [
+        "Don't use a date range picker for a single date — use a date picker instead.",
+        "Don't rely on the calendar popup alone — typed input needs to work for users who know the exact dates already.",
+        "Don't hide which input is from and which is to."
+      ]
+    },
+    "forge-dialog": {
+      "do": [
+        "Reserve a dialog for critical information or a decision that truly needs to block the rest of the app.",
+        "Use a flat button for the confirming action and a tonal button for the dismissive one, with the confirming action on the right.",
+        "Disable the confirming action until every required field in the dialog is filled.",
+        "Confirm before discarding unsaved changes when a user tries to close a dialog containing form input.",
+        "A single action may be provided only if it's an acknowledgement."
+      ],
+      "dont": [
+        "Don't stack a dialog on top of another dialog.",
+        "Don't let a click outside the dialog close it when the dialog contains a form — that risks accidental data loss.",
+        "Don't place two flat buttons next to each other in a dialog's footer.",
+        "Don't use a vague action label like \"OK\" or \"Done\" — use a specific verb like \"Save\" or \"Send\".",
+        "Avoid apologies (\"Sorry for the interruption\"), alarm (\"Warning!\"), or ambiguity (\"Are you sure?\"), in dialog titles."
+      ]
+    },
+    "forge-divider": {
+      "do": [
+        "Use a divider when content is complex enough that a visible separator reads more clearly than whitespace.",
+        "Prefer whitespace over a divider for simpler groupings, like a handful of related form fields.",
+        "Use a vertical divider inside a toolbar to separate clusters of icons or actions."
+      ],
+      "dont": [
+        "Don't add a divider between every single element — reserve it for real section boundaries.",
+        "Don't use a divider as a substitute for consistent spacing throughout a layout."
+      ]
+    },
+    "forge-drawer": {
+      "do": [
+        "Keep the drawer's menu button visible in the app bar at every screen size so it can always be reopened.",
+        "Use a plain, dismissible drawer on desktop and a modal drawer at tablet and mobile widths for the same navigation.",
+        "Use a mini drawer on desktop when the main content needs the extra width a full drawer would take."
+      ],
+      "dont": [
+        "Don't duplicate primary navigation in both a drawer and the app bar — pick one place for it.",
+        "Don't build a modal side panel from forge-modal-drawer for a one-off sidesheet — prefer forge-dialog with a left-sheet or right-sheet preset instead.",
+        "Don't use a navigation drawer for fewer than five primary destinations — tabs are simpler."
+      ]
+    },
+    "forge-expansion-panel": {
+      "do": [
+        "Make the entire header clickable to toggle the panel, not just the open icon.",
+        "Persist the summary content when a panel opens, rather than replacing it with the expanded detail.",
+        "Leave multiple panels open at once unless there's a specific reason — like editing — to allow only one."
+      ],
+      "dont": [
+        "Don't rely on editing inside an expansion panel for anything beyond a quick edit — prefer a dialog or a dedicated page.",
+        "Don't shrink the clickable header below a comfortable touch target.",
+        "Don't nest an accordion group inside another accordion group's panel.",
+        "Don’t hide critical information that users need to see immediately."
+      ]
+    },
+    "forge-fab": {
+      "do": [
+        "Use a FAB only when a page has one clear primary action.",
+        "Use when the primary action is constructive (creating, adding, or starting something new).",
+        "Mobile interfaces benefit from prominent, easily accessible action buttons.",
+        "Use when the action is relevant across most or all content on the screen.",
+        "Place the icon before the label in an extended FAB.",
+        "Use where users frequently perform the same action throughout their workflow.",
+        "Reserve elevation=\"lowered\" for a FAB that already sits on a raised surface, like a card."
+      ],
+      "dont": [
+        "Don't display more than one FAB on a page.",
+        "Don't use a FAB for a minor or destructive action, like archiving or showing an error.",
+        "Don't position a FAB where it obscures important content or controls.",
+        "Don't use when multiple primary actions are equally likely - for example, if adding and editing records are equally probable, use regular buttons instead."
+      ]
+    },
+    "forge-file-picker": {
+      "do": [
+        "Always use `forge-file-picker` for file and image uploads.",
+        "Always pair the drag-and-drop target with a button — it's the only way to pick files with a keyboard or screen reader.",
+        "State any file-type or size constraints in the secondary or helper-text slot so they're visible before a user tries to upload.",
+        "Show per-file upload progress and completion, and let a user remove or retry a file after it's added.",
+        "Truncate long filenames with an ellipsis instead of wrapping or overflowing."
+      ],
+      "dont": [
+        "Don't use a native `<input type=\"file\">` for uploads — use `forge-file-picker` instead.",
+        "Don't accept a file past the accept or max-size constraint without immediate, specific error feedback.",
+        "Don't use a full-size file picker where space is tight — use compact instead.",
+        "Don't customize the trigger button's label without keeping it a clear, actionable verb, like \"Select files\"."
+      ]
+    },
+    "forge-footer": {
+      "do": [
+        "Keep the footer to a few short, stable links.",
+        "Wrap each link or line of text in its own `forge-footer-item`.",
+        "Give a graphic image meaningful `alt` text, or an empty one if it is decorative.",
+        "Leave `layout` on `auto` so the footer adapts to narrow screens."
+      ],
+      "dont": [
+        "Don't put primary navigation or key actions in the footer.",
+        "Don't put loose content in the footer without a `forge-footer-item` — it won't be exposed as a list item.",
+        "Don't add so many links that the footer dominates the page."
+      ]
+    },
+    "forge-icon": {
+      "do": [
+        "Use icons from the Tyler icons library.",
+        "Pair an icon with a text label wherever there's room.",
+        "Add a tooltip to every icon-only button.",
+        "Let components set icon size, and inherit color from the surrounding text.",
+        "Maintain consistent sizing within the same interface context.",
+        "Register every icon a page needs in IconRegistry.define(...) rather than relying on external fetches.",
+        "Import icons from the @tylertech/tyler-icons package root only; it has no /standard, /extended, or /custom subpaths.",
+        "Pair an icon with a visible label or an accessible name whenever it conveys essential meaning on its own.",
+        "Use icons consistently across a set of related items — either every item has one, or none does."
+      ],
+      "dont": [
+        "Don't rely on an icon alone to convey information essential to completing a task.",
+        "Don't use an icon-only button for an unfamiliar or domain-specific action.",
+        "Don't use two different icons for the same action in one application.",
+        "Don't use external for icons on every page load — it adds a network request the registry avoids.",
+        "Don't mix icon styles or weights within the same group of related items.",
+        "Don't mix icons from other libraries or design systems with Tyler icons.",
+        "Don’t make icons too small to be easily recognizable or accessible.",
+        "Don’t rely solely on color to convey meaning in icons."
+      ]
+    },
+    "forge-icon-button": {
+      "do": [
+        "Use icon buttons for globally familiar, easily recognized actions (undo, edit, save, close).",
+        "Always set an accessible label with aria-label, since the button has no visible text.",
+        "Pair an icon button with a tooltip so its action is clear without relying on the icon alone."
+      ],
+      "dont": [
+        "Don't use when the icon meaning might be ambiguous to users.",
+        "Don't use when actions require a detailed explanation that can't be conveyed through a simple icon and tooltip.",
+        "Don't use an icon button for a domain-specific or unfamiliar action — use a text button instead.",
+        "Don't mix icon buttons and text buttons within the same group or table row."
+      ]
+    },
+    "forge-inline-message": {
+      "do": [
+        "Place inline messages close to their related content (e.g., directly above a field).",
+        "Use an inline message for reference or helper information scoped to a single component, like a form or field.",
+        "Match the theme to the message severity; use the mildest theme that conveys the message accurately.",
+        "Keep the message succinct — two lines or fewer where possible.",
+        "Choose an icon that matches the message's theme (info, warning, success, error).",
+        "Use title and message when emphasis or clarity is needed; omit the title for short messages."
+      ],
+      "dont": [
+        "Don't overuse multiple inline messages on one screen; this dilutes their impact.",
+        "Don't stack conflicting themes together (e.g., success and error in the same region).",
+        "Don't use an inline message for a page-level announcement — use a banner instead.",
+        "Don't use an inline message to confirm an action the user just took — use a toast instead.",
+        "Don't use an inline message for high-priority information that requires a decision — use a dialog instead."
+      ]
+    },
+    "forge-kbd": {
+      "do": [
+        "Use mod instead of hard-coding ctrl or meta so the shortcut matches the user's platform.",
+        "Place a kbd next to the label of the action it triggers.",
+        "Use dense when a kbd sits inside compact UI such as a menu item.",
+        "Use muted when the shortcut is secondary information."
+      ],
+      "dont": [
+        "Don't use kbd to make buttons or other controls look like keys.",
+        "Don't show a shortcut that isn't wired up to anything.",
+        "Don't rely on the key glyphs alone to describe an action; always include a text label."
+      ]
+    },
+    "forge-key": {
+      "do": [
+        "Match each key item's icon color exactly to the color of the data it labels.",
+        "Pair every grouped meter with a key — color alone isn't enough to distinguish its parts.",
+        "Use the value slot when a specific number, not just a label, helps interpret the visualization."
+      ],
+      "dont": [
+        "Don't use a key for a single, unsegmented value with nothing else to distinguish.",
+        "Don't let a key's color drift from the visualization's actual colors after a theme or data change."
+      ]
+    },
+    "forge-keyboard-shortcut": {
+      "do": [
+        "Describe the shortcut's function and key combination somewhere visible on the page, not just in code.",
+        "Set aria-keyshortcuts on the element a global or targeted shortcut activates."
+      ],
+      "dont": [
+        "Don't override a browser, operating system, or assistive technology shortcut.",
+        "Don't use the accesskey attribute alongside it.",
+        "Don't duplicate behavior the browser already provides — a form submits on Enter without any extra wiring."
+      ]
+    },
+    "forge-label": {
+      "do": [
+        "Only use forge-label with the specific components it supports — check the list above before reaching for it.",
+        "Nest the associated element inside the label when you don't need it to render anywhere else, instead of wiring up for/id.",
+        "Use legend when labeling a group of radios, so it reads as the group's caption rather than one option's label."
+      ],
+      "dont": [
+        "Don't use forge-label on an element it doesn't support — use a native label or aria-label instead.",
+        "Don't duplicate a label both nested and via the for attribute on the same element."
+      ]
+    },
+    "forge-label-value": {
+      "do": [
+        "Use consistent label formatting and capitalization across all instances.",
+        "Group related label-value pairs logically within containers or sections.",
+        "Provide meaningful labels that clearly describe the associated data.",
+        "Use label value for readonly data with a short label and a short value.",
+        "Use it in place of a disabled text field when the value will never be edited on that screen.",
+        "Communicate elsewhere on the page whether and how the value can be edited."
+      ],
+      "dont": [
+        "Don't use label value for long titles or paragraphs of text — use a list instead.",
+        "Don't fill a screen with disabled text fields when label value pairs would read more clearly.",
+        "Don't imply interactivity — label value has no hover or focus state."
+      ]
+    },
+    "forge-linear-progress": {
+      "do": [
+        "Only show a progress indicator when the expected wait is more than a second.",
+        "Use determinate progress whenever the completion rate is actually known.",
+        "Pick one indicator style — linear or circular — for a given action, and use it consistently everywhere that action appears.",
+        "Use smooth animations to soften transitions between loading and loaded states."
+      ],
+      "dont": [
+        "Don't mix linear and circular indicators for the same kind of activity in different parts of the app.",
+        "Don't fake a determinate value — use indeterminate when the actual completion rate is unknown.",
+        "Don't use a linear progress indicator for a full-page load — use a busy indicator instead.",
+        "Don’t place linear indicators where they would interfere with other interface elements."
+      ]
+    },
+    "forge-list": {
+      "do": [
+        "Sort list items in a logical order that makes the content easy to scan.",
+        "Use icons in the start slot consistently — either every item has one, or none does.",
+        "Use navlist styling when a list is functioning as navigation, such as inside a drawer.",
+        "Use a `forge-divider` between sections of a list.",
+        "Set `indented` on a nested list so its items sit inset from the parent list's items."
+      ],
+      "dont": [
+        "Don't use a list for content that isn't primarily text — a card handles imagery better.",
+        "Don't use a list when users need to sort or compare across three or more dimensions — use a table instead.",
+        "Don't mix single-line and multi-line items in the same list without a good reason."
+      ]
+    },
+    "forge-listbox": {
+      "do": [
+        "Use a listbox when users benefit from seeing every option at once.",
+        "Keep option labels short and easy to scan.",
+        "Set `multiple` when users can pick more than one option.",
+        "Group related options with `forge-option-group` and a `label` slot.",
+        "Set a `name` so the selection is submitted with the surrounding form."
+      ],
+      "dont": [
+        "Don't use a listbox for long lists — use a select or autocomplete instead.",
+        "Don't use a listbox for a binary choice — use a checkbox or switch.",
+        "Don't rely on icons alone to distinguish options."
+      ]
+    },
+    "forge-menu": {
+      "do": [
+        "Use icons consistently across a menu's options — either every option has one, or none does.",
+        "Group related options with a divider or a labeled section instead of one flat, mixed list.",
+        "Keep cascading submenus to one level deep so users don't lose track of where they are."
+      ],
+      "dont": [
+        "Don't use a menu to represent a form field's selection state — use a select instead.",
+        "Don't mix clearly unrelated actions into the same menu without a visual separator between them.",
+        "Don't rely on selectedIndex or selectedValue for persisted selection — both are deprecated in favor of forge-select-dropdown.",
+        "Don't use when options need to be immediately visible for comparison or quick access."
+      ]
+    },
+    "forge-meter": {
+      "do": [
+        "Always give a meter an accessible label, either via a label element association or aria-label/aria-labelledby.",
+        "Set optimum so the meter's color reflects whether the current value is actually good, not just its raw position in the range.",
+        "Pair a grouped meter with a key labeling each meter's color and value."
+      ],
+      "dont": [
+        "Don't use a meter to represent a task's busy or loading state — use linear progress instead.",
+        "Don't segment a meter (low/high) and group it at the same time — grouped meters can't be segmented.",
+        "Don't rely on color alone to convey a segmented meter's optimal/suboptimal/least-optimal state."
+      ]
+    },
+    "forge-page-state": {
+      "do": [
+        "Always include a graphic — it's the part users register first.",
+        "Write a header that describes the situation without sounding actionable, and body text that's concise and specific.",
+        "Include an action only when there's a genuine, logical next step, like \"Add attachment\" or \"Refresh\".",
+        "Use a greyscale illustration for a low-emphasis or secondary page state, and full color when it's the primary focus of the screen."
+      ],
+      "dont": [
+        "Don't invent an action just to fill the slot — leave it empty when there's nothing useful for the user to do.",
+        "Don't use a full-color illustration for a mini, low-emphasis empty state inside a card — prefer greyscale there.",
+        "Don't write header text that reads like an accusation or a dead end — keep the tone conversational."
+      ]
+    },
+    "forge-paginator": {
+      "do": [
+        "Let users choose how many records to show per page via pageSizeOptions.",
+        "Default to fewer records per page for a large data set if load time is a concern.",
+        "Return a user to their previous page position when they navigate back from a detail view.",
+        "Display the paginator below the content it paginates, never fixed in place or covering content."
+      ],
+      "dont": [
+        "Don't use pagination for casual browsing or discovery — infinite scroll fits that better.",
+        "Don't fix the paginator's position so it overlaps the content above it.",
+        "Don't omit page-size control on a data set large enough that users would want to adjust it.",
+        "Don't use pagination when datasets are small and don't require breaking into pages.",
+        "Don't use when there is real-time content where new items are frequently added at the top."
+      ]
+    },
+    "forge-popover": {
+      "do": [
+        "Use a popover when the content is more than a couple of words — a definition, a form, or extra context for a component.",
+        "Set anchor to the id of the exact element that triggers the popover.",
+        "Give a non-modal popover a way to close explicitly if dismissing it accidentally could lose the user's work."
+      ],
+      "dont": [
+        "Don't use a popover for a one- or two-word label — use a tooltip instead.",
+        "Don't nest a popover inside another popover's content.",
+        "Don't rely on a popover alone for content essential to completing a task on a touch device without a comparable trigger type."
+      ]
+    },
+    "forge-process-stepper": {
+      "do": [
+        "Keep step labels short and descriptive.",
+        "Mark exactly one step as `current`.",
+        "Use `support-text` for brief labels like Optional, and `detail` for richer content.",
+        "Use `critical` on a step that has an error, and explain it in the step's detail.",
+        "Give the stepper an accessible name with a visible title when it stands alone."
+      ],
+      "dont": [
+        "Don't use a process stepper to switch between peer sections of content — use tabs.",
+        "Don't use it for a single step or an unordered set of tasks.",
+        "Don't rely on the marker's color alone to convey state.",
+        "Don't add so many steps that the stepper no longer fits its space."
+      ]
+    },
+    "forge-quantity-field": {
+      "do": [
+        "Slot a native `<input type=\"number\">` into the default slot.",
+        "Provide a visible label in the `label` slot, associated with the input through `for` and `id`.",
+        "Set `min`, `max`, and `step` on the input to keep values within a valid range.",
+        "Use `support-text` to explain the expected value or the validation error.",
+        "Localize `decrement-label` and `increment-label` when the button names need to be more specific."
+      ],
+      "dont": [
+        "Don't slot an input of any other type; the buttons rely on number stepping.",
+        "Don't use it for large ranges where users would need many clicks to reach a value.",
+        "Don't rely on the label alone to flag an error; set `invalid` and explain it in the support text."
+      ]
+    },
+    "forge-radio": {
+      "do": [
+        "Use radios when the user needs to compare all available options at a glance.",
+        "Order options logically — alphabetical, numeric, or chronological.",
+        "Start each option with a capital letter and use sentence case.",
+        "Group related radios in a forge-radio-group with a legend describing the choice.",
+        "Use clear, descriptive labels that communicate exactly what will happen when the option is selected.",
+        "Provide a default selection when one option is most common or recommended."
+      ],
+      "dont": [
+        "Don't use radios for a large set of options — use a select instead.",
+        "Don't use a radio group when more than one option can be selected — use checkboxes instead.",
+        "Don't use a single radio for a single yes/no choice — use a checkbox instead."
+      ]
+    },
+    "forge-responsive-toolbar": {
+      "do": [
+        "Put the same actions in both `end-large` and `end-small` so nothing becomes unavailable at small sizes.",
+        "Use an icon button with an overflow menu for `end-small`.",
+        "Keep the title short and set `white-space: nowrap` through a utility class so overlap is measured against a single line.",
+        "Give every icon button an `aria-label`."
+      ],
+      "dont": [
+        "Don't put different actions in the two end slots.",
+        "Don't use it when the toolbar's width never changes; use a toolbar.",
+        "Don't hide critical actions only in the overflow menu if there's room to show them."
+      ]
+    },
+    "forge-rich-text-editor": {
+      "do": [
+        "Start with forge-rte-standard-tools, and add the code and link tools only when users need them.",
+        "Store the ProseMirror document from toJSON(), and display it with forge-rich-text-renderer.",
+        "Give the editor a visible label, and set max-length with a character count when the content has a limit.",
+        "Use read-only, not disabled, for content users may need to select or copy."
+      ],
+      "dont": [
+        "Don't use a rich text editor for plain text or a single line — use a text field.",
+        "Don't pass an HTML string to forge-rich-text-renderer; it renders as escaped text.",
+        "Don't rely on FormData to submit the editor's value; it isn't a native form control.",
+        "Don't load content that uses formatting the editor's features don't support; that formatting is dropped."
+      ]
+    },
+    "forge-scaffold": {
+      "do": [
+        "Use the scaffold as the outermost structure for a full page, a dialog, or a card that needs a pinned header and footer.",
+        "Let only the body scroll — keep header, footer, and side slots fixed in place.",
+        "Reach for CSS grid or flexbox inside the body slot for more complex inner layouts."
+      ],
+      "dont": [
+        "Don't put primary page content in a side slot — those are for navigation or supplementary panels.",
+        "Don't set viewport on a scaffold that's structuring a smaller surface like a card, only a full-page layout."
+      ]
+    },
+    "forge-secret": {
+      "do": [
+        "Use a secret for a value someone might not want visible by default, like an account number.",
+        "Set name to group related secrets so revealing one conceals the others.",
+        "Set block for a secret that wraps a larger piece of content, like a paragraph or image."
+      ],
+      "dont": [
+        "Don't treat a secret as a security boundary — the concealed content is still in the DOM and page source.",
+        "Don't use a secret for content that's fine to always show — it adds an interaction step with no benefit."
+      ]
+    },
+    "forge-select": {
+      "do": [
+        "Use concise, consistent labels that describe the meaning of the field.",
+        "Use sentence case for every option label.",
+        "Order options logically — alphabetical, numeric, or chronological.",
+        "Recommend a sensible default option when one exists."
+      ],
+      "dont": [
+        "Don't use a select for more than about 10 options — use an autocomplete instead.",
+        "Don't use a select when only one option can be true and both must stay visible — use radio buttons instead.",
+        "Don't use a colon after the label.",
+        "Don't set option labels in all caps."
+      ]
+    },
+    "forge-skeleton": {
+      "do": [
+        "Use skeleton loading when the size and shape of the incoming content is already known and the wait is longer than a second.",
+        "Match each skeleton shape to the specific piece of content it stands in for.",
+        "For a list, two or three skeleton items are enough — they don't need to match the final loaded count."
+      ],
+      "dont": [
+        "Don't use a skeleton when the content's eventual size or shape is unknown — use a progress indicator instead.",
+        "Don't leave a skeleton on screen once its real content is ready — swap it out immediately.",
+        "Don't mix skeleton loading and a spinner for the same piece of content.",
+        "Don’t build overly complex skeleton UIs — keep placeholder shapes simple and recognizable."
+      ]
+    },
+    "forge-skip-link": {
+      "do": [
+        "Place a skip link as the first child of the body, targeting the page's main content.",
+        "Give the target element tabindex=\"-1\" if it isn't otherwise focusable, so the browser can focus it without adding it to the tab order.",
+        "Write skip link text that clearly states what it navigates to."
+      ],
+      "dont": [
+        "Don't add more skip links than a page genuinely needs — assistive technology users already have their own ways to navigate between landmarks.",
+        "Don't assume a skip link behaves identically everywhere — see the Accessibility tab for a Safari-specific difference."
+      ]
+    },
+    "forge-slider": {
+      "do": [
+        "Use a slider when an approximate value is good enough and dragging gives immediate feedback, like volume or a filter range.",
+        "Keep the current value's label visible so users aren't guessing where the handle sits.",
+        "Live-update any dependent results as the handle drags, not just after it's released.",
+        "Offer a text field alternative alongside a slider when a user might want to enter an exact value."
+      ],
+      "dont": [
+        "Don't use a slider for a binary on/off setting — use a switch instead.",
+        "Don't use a slider when a user needs to enter a known, specific value — use a text field instead.",
+        "Don't hide the current value's label unless space is truly constrained.",
+        "Don't use a slider when the range is very large making it difficult to select specific values accurately."
+      ]
+    },
+    "forge-split-button": {
+      "do": [
+        "Keep every button in a split button related to the same task.",
+        "Limit related actions to three, so the group stays easy to scan.",
+        "Use the same sentence-case, actionable labels as standalone buttons.",
+        "Reserve filled for the one primary action per view, same as individual buttons."
+      ],
+      "dont": [
+        "Don't group unrelated actions into one split button — use individual buttons instead.",
+        "Don't use more than one filled split button per page or dialog.",
+        "Don't use success or warning themes — use primary."
+      ]
+    },
+    "forge-split-view": {
+      "do": [
+        "Give at least one panel a resizable edge so the split actually serves a purpose.",
+        "Set a sensible min so a panel can't be resized into illegibility.",
+        "Keep a split view to two or three panels — more gets unwieldy quickly, especially on smaller screens.",
+        "Provide a way to reopen a panel once a user has closed it — don't leave them unable to get it back."
+      ],
+      "dont": [
+        "Don't use a split view when the two regions aren't actually related — separate pages or a dialog may fit better.",
+        "Don't rely on split view alone on narrow viewports — collapse to a single panel or stacked layout instead.",
+        "Don't make every panel resizable when only one really needs to flex — fix the others' size instead."
+      ]
+    },
+    "forge-stack": {
+      "do": [
+        "Use a stack for simple, single-axis spacing between a handful of children.",
+        "Set gap to a Forge spacing token instead of margins on individual children.",
+        "Reach for CSS Flexbox or Grid once a layout needs more than one axis."
+      ],
+      "dont": [
+        "Don't nest more than a couple of stacks to build a complex layout — that's a sign to switch to Flexbox or Grid directly.",
+        "Don't use a stack as a general-purpose container — it's a spacing utility, not a layout component with its own semantics."
+      ]
+    },
+    "forge-stepper": {
+      "do": [
+        "Use a stepper for a process that's unfamiliar, complex, or only completed occasionally.",
+        "Mark optional steps clearly to set proper expectations.",
+        "Enable navigation to previous steps when the process allows editing.",
+        "Make steppers self-sufficient with all necessary information accessible within the process.",
+        "Mark completed steps so progress stays visible, and surface an error state on a step with missing or invalid data.",
+        "Use vertical mode on mobile and horizontal mode on desktop for the same flow."
+      ],
+      "dont": [
+        "Don't use a stepper for a familiar or repetitive task — a plain form is simpler.",
+        "Don't let a linear stepper allow skipping ahead to a step whose prerequisites aren't complete.",
+        "Don't use more steps than the process actually needs — combine steps that are always completed together.",
+        "Avoid requiring information from another part of the app that forces users to leave and restart.",
+        "Don’t create separate \"Submit\" steps. Use \"Review\" as a final step or integrate submission into the last content step."
+      ]
+    },
+    "forge-structured-card": {
+      "do": [
+        "Use a structured card when a card needs a header, body, and footer, rather than hand-building one from a card, scaffold, and toolbars.",
+        "Set `heading-level` so the title fits the page's heading hierarchy.",
+        "Put icon buttons that should sit against the card's edge, like an overflow menu or close button, in `after-header-actions`.",
+        "Put status indicators, like a badge, in `header-actions`.",
+        "Set `body-spacing=\"none\"` for full-width body content, like a table.",
+        "Put the main action in `footer-primary-action` and the alternative, like Cancel, in `footer-secondary-action`."
+      ],
+      "dont": [
+        "Don't style the title with a heading class — the card applies `heading3` to the `title` slot.",
+        "Don't put more than one primary action in the footer.",
+        "Don't use a structured card for a simple grouping of content with no header or footer — use a card."
+      ]
+    },
+    "forge-switch": {
+      "do": [
+        "Use clear, non-neutral labels that describe what the control will do when the switch is on.",
+        "Match label text to switch state so turning the switch on activates the labeled feature, and turning it off deactivates it.",
+        "Use a switch for a setting that takes effect immediately, with no separate submit step.",
+        "Write a label that describes what happens when the switch is on — say it aloud with \"on/off\" appended and it should make sense.",
+        "Keep each switch independent of every other control on the screen."
+      ],
+      "dont": [
+        "Don't use a switch for an action that needs review or confirmation, like Save or Submit — use a button instead.",
+        "Don't use a switch for a setting with a neutral or indeterminate state — use a checkbox instead.",
+        "Don't use a switch for two opposing options, like list view vs. map view — use a button toggle instead.",
+        "Don't nest switches — use checkboxes instead so a parent control can show an indeterminate state."
+      ]
+    },
+    "forge-table": {
+      "do": [
+        "Use consistent alignment matching column headers to cell content.",
+        "Order columns left to right by importance, so the most critical information needs the least scrolling.",
+        "Use sentence case for column headers.",
+        "Use the dense variant for data-dense applications where more rows need to fit on screen.",
+        "Pair a table with a paginator when the data set is too large to show all at once."
+      ],
+      "dont": [
+        "Don't use a table when users primarily scan and identify a single item — a list is simpler.",
+        "Don't use a table as the primary view on mobile — it doesn't adapt well to narrow screens.",
+        "Don't display more than two custom header actions inline — tuck the rest into an overflow menu.",
+        "Avoid using excessive visual elements like unnecessary separators, row striping, shadows, or 3D effects.",
+        "Don’t use ALL CAPS in table data — use sentence case for readability."
+      ]
+    },
+    "forge-tabs": {
+      "do": [
+        "Keep tab labels succinct but clear for easy scanning and comprehension.",
+        "Use icons consistently across a tab bar's tabs — either every tab has one, or none does.",
+        "Place tabs directly above the content they control.",
+        "Let tabs scroll horizontally on narrow screens instead of wrapping or shrinking to illegibility."
+      ],
+      "dont": [
+        "Don't use tabs for sequential content that must be read in a specific order — use a stepper instead.",
+        "Don't use tabs to compare content across tabs, like different sizes of the same item — show them together instead.",
+        "Don't nest a tab bar inside another tab bar's content.",
+        "Don't disable tabs at both the tab-bar level and the individual-tab level at once — pick one, since mixing the two causes their disabled states to conflict.",
+        "Don’t truncate labels unless absolutely necessary as it impedes comprehension.",
+        "Don’t resize text labels to force single-line display — use wrapping or scrollable tabs instead."
+      ]
+    },
+    "forge-text-field": {
+      "do": [
+        "Always show a visible label — don't rely on placeholder text alone.",
+        "Put extra guidance in helper text below the field instead of placeholder text.",
+        "Replace helper text with error text during validation to avoid content shifting.",
+        "Write error text as an actionable fix, and validate once the user leaves the field, not on every keystroke.",
+        "Match field length to expected input or use consistent lengths that accommodate typical responses."
+      ],
+      "dont": [
+        "Don't truncate long label text or allow labels to wrap to multiple lines.",
+        "Don't use placeholder text as a substitute for a label — it disappears the moment the user types. The one exception is a search or filter field.",
+        "Don't show error text and helper text in the same space — the error replaces the helper text, it doesn't stack with it.",
+        "Don't disable a field just to display a fixed value — use a label-value pair instead.",
+        "Don't validate before users enter information — wait until they leave the field."
+      ]
+    },
+    "forge-time-picker": {
+      "do": [
+        "Support both 12-hour and 24-hour formats depending on locale and context.",
+        "Pair a 12-hour format with a visible AM/PM indicator.",
+        "Place two time pickers side by side to capture a time range.",
+        "Show a timezone alongside the value when the time is specific to a place or event."
+      ],
+      "dont": [
+        "Don't use a time picker for vague time descriptions like \"now\" or \"in an hour\" — use a select instead.",
+        "Don't use a time picker for free-text entry that isn't actually a time — use a text field instead.",
+        "Don't restrict input to the dropdown alone unless typing a time would be error-prone for your data."
+      ]
+    },
+    "forge-timeline": {
+      "do": [
+        "Include timing information — a date, a relative time, or a plain sequence — whenever when an event happened matters.",
+        "Give each item enough detail to be understood on its own, without relying on neighboring items for context.",
+        "Treat marker icons as decorative — put the information that actually matters in the item's own content, not the icon."
+      ],
+      "dont": [
+        "Don't use a timeline for content that has no real chronological or sequential relationship.",
+        "Don't rely on marker color alone to communicate an item's status — pair it with text or an icon."
+      ]
+    },
+    "forge-timestamp": {
+      "do": [
+        "Always set datetime to the underlying date/time value, even when the visible format only shows part of it.",
+        "Use a CLDR format string in format rather than pre-formatting the value yourself.",
+        "Set locale explicitly when a timestamp shouldn't follow the user's browser locale."
+      ],
+      "dont": [
+        "Don't rely on automatic formatting for a dateless time, timezone offset, or duration — supply custom content in the default slot instead.",
+        "Don't hardcode a display string when the value is a real date — let format handle it so it stays localized."
+      ]
+    },
+    "forge-toast": {
+      "do": [
+        "Keep toast messages short and scannable (ideally under 10 words).",
+        "Queue multiple messages in a logical order (newest last).",
+        "Confirm an action the user just took, like creating, moving, or updating a record.",
+        "Show only one toast at a time — queue successive toasts instead of stacking them.",
+        "If you add an action label, keep it a genuine alternate action, never \"Dismiss\" or \"Cancel\" — the toast already disappears on its own.",
+        "Display each toast for at least 5 seconds, adding more time for longer messages."
+      ],
+      "dont": [
+        "Don't use a toast for an error or decision that needs user input — use a dialog instead.",
+        "Don't use a toast for a page-level, persistent announcement — use a banner instead.",
+        "Don't use a toast for information a user might need to reference again — use an inline message instead."
+      ]
+    },
+    "forge-toolbar": {
+      "do": [
+        "Use start for a title, end for the primary actions, and center only for content that's meant to stay centered regardless of the other slots' widths.",
+        "Pair a toolbar footer's actions the same way you would a dialog footer — confirming action last, dismissive action before it.",
+        "Set noDivider when the toolbar sits directly against another divider or border that already separates it from its neighbor.",
+        "Set `inverted` on every footer toolbar (card, dialog, table, and page footers) so its divider separates it from the content above.",
+        "Give toolbar titles a typography class: `forge-typography--heading4` for a page or dialog title, `forge-typography--heading3` for a card or drawer title."
+      ],
+      "dont": [
+        "Don't overload a single toolbar with more actions than its slots can hold at the narrowest supported width.",
+        "Don't use a toolbar as a substitute for an app bar at the top of a page — reserve it for a header/footer role inside another surface.",
+        "Don't mix unrelated groups of actions into the same slot without a divider between them.",
+        "Don’t stack unrelated elements vertically; toolbars are for horizontal organization."
+      ]
+    },
+    "forge-tooltip": {
+      "do": [
+        "Adjust placement dynamically to prevent clipping or overflow.",
+        "Always pair an icon-only control, like an icon button, with a tooltip describing its action.",
+        "Keep tooltip text to a few words — a label or short phrase, not a sentence.",
+        "Pair hover with focus or longpress in triggerType so the tooltip is reachable without a mouse."
+      ],
+      "dont": [
+        "Don’t use tooltips for critical or persistent information.",
+        "Don't restate text that's already visible next to the anchor.",
+        "Don't put rich content, images, or interactive controls inside a tooltip.",
+        "Don't rely on a tooltip alone to convey information essential to completing a task on mobile."
+      ]
+    },
+    "forge-tree": {
+      "do": [
+        "Use a tree only for data that's genuinely hierarchical, not for a flat list styled to look nested.",
+        "Set indentLines when the hierarchy is deep enough that indentation alone doesn't make the structure clear.",
+        "Use lazy loading for a node whose children are expensive to fetch or render, rather than loading the whole tree up front."
+      ],
+      "dont": [
+        "Don't use a tree for a flat set of items with no real parent/child relationship — use a list instead.",
+        "Don't ship a tree as the only way to reach content that also needs a non-hierarchical path — it's easy to lose track of a deeply nested item."
+      ]
+    },
+    "forge-user-profile": {
+      "do": [
+        "Place it in the `end` slot of the app bar.",
+        "Set `full-name` only when a user is signed in, and clear it on sign out.",
+        "Handle `forge-user-profile-sign-in` and `forge-user-profile-sign-out` to update your authentication state.",
+        "Wrap each link in a `forge-profile-link` in the `link` slot.",
+        "Set `button-label` to describe the avatar button for the current user."
+      ],
+      "dont": [
+        "Don't implement sign-in or sign-out inside the component; it only dispatches events.",
+        "Don't add actions to the `link` slot that aren't navigation, like destructive commands.",
+        "Don't use it outside an app bar without checking that its app bar styling works in that context."
+      ]
+    },
+    "forge-view-switcher": {
+      "do": [
+        "Drive index from the control that owns the switching decision — a tab bar or stepper — rather than duplicating that state.",
+        "Use a slide or fade transition when the views are spatially or navigationally related, so the motion reinforces that relationship.",
+        "Keep every view's content sized similarly so the transition doesn't jump awkwardly in height."
+      ],
+      "dont": [
+        "Don't use a view switcher for views that have no real relationship to each other — a hard cut may read more honestly.",
+        "Don't drive index from more than one source at a time — pick a single owner for the active index."
+      ]
+    }
+  }
+}
