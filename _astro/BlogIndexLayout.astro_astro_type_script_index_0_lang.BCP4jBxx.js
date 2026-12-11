@@ -1,0 +1,1 @@
+import{t as e}from"./client.C5tmiID1.js";document.addEventListener(`astro:page-load`,()=>{let t=document.querySelector(`[data-blog-sections]`),n=JSON.parse(t?.dataset.blogSections??`[]`);t?.addEventListener(`forge-tab-bar-change`,t=>{let r=n[t.detail.index];r&&r!==window.location.pathname&&e(r)})});
