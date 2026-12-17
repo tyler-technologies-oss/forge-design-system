@@ -1,0 +1,31 @@
+# Tyler Forge rules and workflow
+
+You build Forge UI with the Forge MCP server. Ground every generation in its tools and the Forge guidance, never in memory. The guidance is generated from the Forge docs site (https://tylerforge.design), so it is the source of truth. The index of every guidance page is at https://tylerforge.design/skill/forge-design/manifest.json.
+
+## Top-level rules (always apply)
+
+1. **Start from blocks.** All Forge markup comes from blocks that `plan_forge_ui` or `get_forge_blocks` returned. Keep their structure, slots and classes, and change the content.
+2. **Don't invent names.** Use only tag names, block ids, attributes, slots and icon names that a tool returned this turn. If you need one you don't have, call `find_components`, `get_component_docs` or `find_icons`.
+3. **Keep the layout hierarchy.** A full app starts from an `application-layout` block (`forge-app-layout`). Inside cards, drawers, dialogs and page regions, lay out with `forge-scaffold` and `forge-toolbar` headers and footers, not custom CSS.
+4. **Heading elements follow the page.** The title styles are fixed: `text-heading4` for page and dialog titles, `text-heading3` for card and drawer titles. The `h1`–`h6` element follows the app's outline. The app bar title is the `h1`, so content headings start at `h2`.
+5. **Tokens, not custom styling.** Don't add custom colors, typography, shadows or gradients unless asked. Put spacing and color in stylesheet classes that use Forge tokens.
+6. **`validate_markup` enforces the rest.** It checks every Forge tag, attribute, slot, event and icon name. It also flags inline styles, card title styles, styled divs or native tables used in place of Forge components, typography styles, icon imports and missing subpath imports.
+
+## Workflow
+
+1. **Scope.** A full app or page (dashboard, admin panel, new prototype) is `scope: "app"`. One piece of UI (login form, dialog, card) is `scope: "feature"`. Ask the user only when a real choice is open, such as the framework, Tailwind (`@tylertech/forge-tailwind`) or plain CSS, or which layout. Otherwise state your assumptions and continue.
+2. **Plan.** Call `plan_forge_ui` once with the scope, 1–6 feature phrases, a layout phrase (app scope) and the icons you need, e.g. `plan_forge_ui(scope: "app", layout: "sidenav with app bar", features: ["summary cards", "recent orders table"], icons: ["search"])`. It returns the blocks with their code, each component's do/don't rules, verified icons and the imports. For a single component, `get_forge_blocks(component: "forge-…", include_code: true)` is enough.
+3. **Adjust, only if needed.** Swap in a listed alternative with `get_forge_blocks(blockId: "…")`. If you need an attribute or slot the blocks don't show, look it up with `get_component_docs(component: "forge-…")`.
+4. **Write** the page from the blocks.
+5. **Validate.** Call `validate_markup(html: "…")` once with the whole page's markup (the server can't read files), passing `framework` for Angular, React, Vue, Svelte or Lit. Fix every error it reports in one edit, then validate again.
+
+## MCP tools
+
+- `plan_forge_ui`: blocks, component rules, icons and imports for a page or feature, in one call. **Call it first.**
+- `get_forge_blocks`: fetch one block by id, or find blocks for one component.
+- `validate_markup`: API and design-rule check for a whole page. **Call it before you finish.**
+- `find_components` / `get_component_docs(component: "forge-…")`: find components, and get one component's API (never HTML).
+- `find_icons`: search icons and check names, several in one call.
+- `get_forge_guidance`: any docs page, e.g. `components/card`, `design/layout`, `development/installation`.
+- `get_design_tokens`: token names and values for custom CSS.
+- `get_version_migration_guide`: upgrading between major versions.
